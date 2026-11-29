@@ -38,7 +38,7 @@ When you start a new session after an interruption:
 
 ### Step 1: Check for Checkpoints
 
-Look in `docs/gangsta/` for heist directories with checkpoint files.
+Look in `docs/gangsta/` for heist directories with checkpoint files. Skip `docs/gangsta/vault/` and `docs/gangsta/boneyard/`: those Heists are closed and are never resumed.
 
 ### Step 2: Read the Latest Checkpoint
 

@@ -34,6 +34,8 @@ docs/gangsta/
         └── {date}-execution-plan.md
 ```
 
+When a Heist closes, its whole `{heist-name}/` folder moves to `docs/gangsta/vault/{heist-name}/` (completed) or `docs/gangsta/boneyard/{heist-name}/` (killed). See [The Vault and the Boneyard](/core-concepts/the-ledger#the-vault-and-the-boneyard).
+
 ---
 
 ## Heist Artifacts

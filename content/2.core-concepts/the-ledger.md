@@ -52,18 +52,46 @@ docs/gangsta/
 │   └── 2026-04-10-parallel-test-flakiness.md
 ├── constitution/
 │   └── rules.md
-└── {heist-name}/
-    ├── checkpoints/
-    │   ├── 01-reconnaissance.md
-    │   ├── 02-the-grilling.md
-    │   └── ...
-    ├── recon/
-    │   └── 2026-04-15-recon-dossier.md
-    ├── specs/
-    │   └── 2026-04-15-contract.md
-    └── plans/
-        └── 2026-04-15-execution-plan.md
+├── {heist-name}/                 # open Heists
+│   ├── checkpoints/
+│   │   ├── 01-reconnaissance.md
+│   │   ├── 02-the-grilling.md
+│   │   └── ...
+│   ├── recon/
+│   │   └── 2026-04-15-recon-dossier.md
+│   ├── specs/
+│   │   └── 2026-04-15-contract.md
+│   └── plans/
+│       └── 2026-04-15-execution-plan.md
+├── vault/                        # The Vault: completed Heists
+│   └── {heist-name}/
+└── boneyard/                     # The Boneyard: killed Heists
+    └── {heist-name}/
 ```
+
+## The Vault and the Boneyard
+
+::callout{type="info" icon="i-lucide-vault"}
+Coming in the next release (after gangsta-v1.13.1).
+::
+
+A closed Heist leaves the top level of `docs/gangsta/`, so only open work sits next to the Ledger. Insights, Fails and the Constitution stay where they are: they are the living memory, the Vault is the record.
+
+| Final checkpoint | Destination |
+|---|---|
+| `phase: laundering`, `status: completed` | `docs/gangsta/vault/{heist-name}/` |
+| `status: killed` | `docs/gangsta/boneyard/{heist-name}/` |
+
+**Laundering** moves the Heist when the Don closes it: `git mv` into the Vault (or the Boneyard), references to the old path updated, the move included in the final commit.
+
+**The session-start hook** sweeps closed Heists that were left behind, in Claude Code, Cursor and Copilot CLI:
+
+- moves them with `git mv` and rewrites `docs/gangsta/{heist-name}/` references in Markdown and YAML files under `docs/gangsta/`;
+- stages the change and never commits it — the agent tells the Don what moved and offers to commit;
+- skips a Heist with uncommitted changes, or whose destination already exists;
+- reads checkpoints written as `.md`, `.yaml` or `.yml`.
+
+Set `GANGSTA_AUTO_VAULT=0` in your environment to turn the sweep off. Resuming a Heist never looks in the Vault or the Boneyard.
 
 ## When to Write to the Ledger
 
